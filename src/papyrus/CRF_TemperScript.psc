@@ -15,6 +15,8 @@ Spell[] Property TemperII Auto
 
 Form[] Pieces
 Int ResolvedSide = -1
+Bool Counting = False
+Bool CountAgain = False
 
 Event OnInit()
 	Refresh()
@@ -22,6 +24,7 @@ EndEvent
 
 Event OnPlayerLoadGame()
 	ResolvedSide = -1
+	Counting = False
 	Refresh()
 EndEvent
 
@@ -108,7 +111,24 @@ Function Resolve()
 	EndWhile
 EndFunction
 
+; Equip events arrive in bursts (a whole set at once), and each count calls out to the player,
+; so two counts could interleave and leave two Temper abilities on the player. Only one count
+; runs at a time; an event that arrives during a count asks for one more pass instead.
 Function Recount()
+	If Counting
+		CountAgain = True
+		Return
+	EndIf
+	Counting = True
+	CountAgain = True
+	While CountAgain
+		CountAgain = False
+		CountNow()
+	EndWhile
+	Counting = False
+EndFunction
+
+Function CountNow()
 	Int tier = CRF_TemperTier.GetValueInt()
 	Actor player = Game.GetPlayer()
 	Int worn = 0
