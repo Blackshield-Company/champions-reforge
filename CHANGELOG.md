@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-02
+
+Still early beta, not yet playtested in game.
+
 ### Fixed
 - The FOMOD now installs its Data folders in lowercase (`scripts/`, `seq/`, `sound/`, `sound/voice/`). The game opens them by their lowercase names. On Linux (Proton), a Data folder that also holds a capitalised copy of one of them from another mod is read only from the exact-case folder, so the compiled scripts, the SEQ file or the voice files could go unread. Nothing changes on Windows, where folder case does not matter. No FormIDs changed.
 - The Champion's Temper could stack two of its abilities when several armor pieces were equipped at once (for example a whole set from the favorites menu), until the next equip change or load. The count now runs one at a time and does one more pass if pieces change while it counts. No FormIDs changed.
